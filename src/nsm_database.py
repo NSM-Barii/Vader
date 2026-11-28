@@ -1087,6 +1087,7 @@ class Database():
             CONSOLE.print(f"\n[{c4}][+] Active IP:[/{c4}] [{c2}]{ip}[/{c2}]:{port}")
             if   cls.lookup == "local":  Database._get_geo_info_local(ip=ip, CONSOLE=CONSOLE, verbose=False)
             elif cls.lookup == "ipinfo": Database._get_geo_info_ipinfo(ip=ip, CONSOLE=CONSOLE)
+    
 
         if Database.paths: Database._check_paths(ip=ip, port=port, CONSOLE=CONSOLE)
 

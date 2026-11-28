@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/banner.svg" alt="VADER - Brother Program of Maul" width="100%"/>
+  <img src="database/assets/banner.svg" alt="VADER - Brother Program of Maul" width="100%"/>
 </div>
 
 ---
@@ -82,6 +82,16 @@ sudo venv/bin/python main.py --country Iran -p 8080 --save
 --remote     # Remote access (RDP, VNC, SSH, FTP)
 --database   # Databases (MySQL, PostgreSQL, MongoDB, Redis)
 ```
+
+## Research
+
+| Target | Role | Link |
+|--------|------|------|
+| Flashforge Web Infrastructure | ASN enumeration of Tencent/Alibaba cloud blocks (387,292 IPs), port scanning for printer-associated ports | [flashforge-web-infrastructure](https://github.com/NSM-Barii/flashforge-web-infrastructure) |
+
+Full research portfolio: [Security Research](https://github.com/stars/NSM-Barii/lists/security-research)
+
+---
 
 ## About
 
