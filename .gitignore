@@ -1,0 +1,3 @@
+database/saved_ips/
+src/__pycache__/
+src/*.pyc
