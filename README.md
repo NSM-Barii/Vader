@@ -20,6 +20,7 @@ Vader scans massive IP ranges by breaking them into blocks and processing one bl
 - **ASN filtering** - Target specific autonomous systems within countries
 - **Memory-efficient** - Processes one IP block at a time with dynamic BloomFilters (2x block size)
 - **Multi-threaded** - High-performance concurrent scanning (default: 250 threads)
+- **Geolocation** - Optional IP geolocation via local GeoIP2 database or ipinfo.io API
 - **Deduplication** - BloomFilter prevents scanning the same IP twice per block
 
 ## How It Works
@@ -37,27 +38,27 @@ This approach lets you scan billions of IPs without storing them all in memory.
 
 ```bash
 git clone https://github.com/nsm-barii/vader.git
-cd vader/src
+cd vader
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+pip install -r src/requirements.txt
 ```
 
 ## Usage
 
 ### Scan entire country
 ```bash
-sudo venv/bin/python main.py --country Iran -p 80 -t 500
+sudo venv/bin/python src/main.py --country Iran -p 80 -t 500
 ```
 
 ### Scan specific ASN within country
 ```bash
-sudo venv/bin/python main.py --country Iran --asn AS44244 -p 22,80,443
+sudo venv/bin/python src/main.py --country Iran --asn AS44244 -p 22,80,443
 ```
 
 ### Save results
 ```bash
-sudo venv/bin/python main.py --country Iran -p 8080 --save
+sudo venv/bin/python src/main.py --country Iran -p 8080 --save
 ```
 
 ## Options
@@ -65,11 +66,15 @@ sudo venv/bin/python main.py --country Iran -p 8080 --save
 ```
 -p PORT              Port(s) to scan (comma-separated)
 -t THREADS           Max threads (default: 250)
---save               Save active IPs to database/saved_ips
+--save               Save active IPs to file
+--x NAME             Custom output filename
 --country NAME       Target country (e.g., Iran, China, Russia)
 --asn NUMBER         Filter by ASN within country
 --bloom-size SIZE    BloomFilter capacity for global scans (default: 100000000)
---show-all           Display all active IPs found
+--geo local|ipinfo   Enable IP geolocation lookup
+--ipinfo KEY         ipinfo.io API key (optional)
+--paths FILE         Manual path list for directory bruteforcing
+--show-all           Show all active IPs found
 ```
 
 ## Preset Port Modes
@@ -81,6 +86,7 @@ sudo venv/bin/python main.py --country Iran -p 8080 --save
 --nas        # NAS devices (SMB, Synology, web panels)
 --remote     # Remote access (RDP, VNC, SSH, FTP)
 --database   # Databases (MySQL, PostgreSQL, MongoDB, Redis)
+--flock      # Flock Safety LPR cameras (port 8900)
 ```
 
 ## Research
